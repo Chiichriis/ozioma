@@ -278,7 +278,7 @@ body.dark-mode {
 }
 
 .icon-button:hover {
-  transform: rotate(12deg) scale(1.06);
+  transform: rotate(0deg) scale(1.06);
 }
 
 .icon-button:focus-visible,
