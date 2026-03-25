@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- =========================================================
+       BASIC PAGE SETTINGS
+       ========================================================= -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Ozioma helps users discover likely career paths through 10 simple questions."
+  />
+  <title>Ozioma | Find Your Path</title>
+
+  <!-- =========================================================
+       GOOGLE FONT
+       We use Inter because it is clean, modern, and easy to read.
+       ========================================================= -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- =========================================================
+       FONT AWESOME
+       This provides the icons used across the app.
+       ========================================================= -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  />
+
+  <!-- Main stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- =========================================================
+       APP LOADER
+       This displays before the app appears.
+       IMPORTANT: The actual loader duration is controlled in script.js.
+       ========================================================= -->
+  <div id="loader" class="loader-screen" aria-live="polite" aria-label="Loading Ozioma">
+    <div class="loader-box">
+      <div class="loader-orbit"></div>
+      <div class="loader-core"></div>
+      <h1 class="loader-title">Ozioma</h1>
+      <p class="loader-text">Preparing your path...</p>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MAIN APPLICATION
+       This stays hidden until the loader finishes.
+       ========================================================= -->
+  <div id="app" class="app-shell is-hidden">
+    <!-- Decorative animated background shapes -->
+    <div class="bg-aurora" aria-hidden="true">
+      <span class="aurora aurora-1"></span>
+      <span class="aurora aurora-2"></span>
+      <span class="aurora aurora-3"></span>
+    </div>
+
+    <!-- =======================================================
+         HEADER
+         ======================================================= -->
+    <header class="site-header glass reveal reveal-1">
+      <div>
+        <div class="brand-row">
+          <h1 class="site-title">Ozioma</h1>
+          <span class="brand-badge">10-question career finder</span>
+        </div>
+        <p class="site-subtitle">Find your path.</p>
+      </div>
+
+      <div class="header-actions">
+        <button
+          id="theme-toggle"
+          class="icon-button"
+          type="button"
+          aria-label="Switch between light and dark mode"
+          title="Toggle theme"
+        >
+          <i id="theme-icon" class="fa-solid fa-moon"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- =======================================================
+         MAIN LAYOUT
+         Left side = intro and summary
+         Right side = active quiz and results
+         ======================================================= -->
+    <main class="main-grid">
+      <!-- =====================================================
+           INTRO / HERO SECTION
+           ===================================================== -->
+      <section class="hero-panel reveal reveal-2">
+        <span class="hero-pill">Simple. Calm. Useful.</span>
+        <h2 class="hero-title">Answer 10 simple questions and get career paths that may actually fit you.</h2>
+        <p class="hero-text">
+          Ozioma is for people who feel unsure, scattered, curious, or simply stuck.
+          It uses plain questions, not technical nonsense, and gives career options with
+          honest reasons and starting points.
+        </p>
+
+        <div class="hero-actions">
+          <button id="start-btn" class="btn btn-primary" type="button">Start Questions</button>
+          <button id="restart-btn" class="btn btn-secondary" type="button">Restart</button>
+        </div>
+
+        <div class="hero-stats">
+          <article class="stat-card float-card glass-soft">
+            <h3>10</h3>
+            <p>simple questions</p>
+          </article>
+          <article class="stat-card float-card float-delay-1 glass-soft">
+            <h3>4</h3>
+            <p>top matches shown</p>
+          </article>
+          <article class="stat-card float-card float-delay-2 glass-soft">
+            <h3>Many</h3>
+            <p>career paths considered</p>
+          </article>
+        </div>
+
+        <section class="insight-card glass-soft">
+          <div class="insight-head">
+            <i class="fa-solid fa-circle-info"></i>
+            <h3>How this works</h3>
+          </div>
+          <ul class="insight-list">
+            <li>Some questions take one answer.</li>
+            <li>Some questions allow more than one answer.</li>
+            <li>Your answers increase scores across many career families.</li>
+            <li>You get top matches, reasons, watch-outs, and first learning steps.</li>
+          </ul>
+        </section>
+      </section>
+
+      <!-- =====================================================
+           QUIZ PANEL
+           ===================================================== -->
+      <section class="quiz-panel reveal reveal-3">
+        <div id="quiz-card" class="quiz-card glass">
+          <div class="quiz-top">
+            <div>
+              <p id="question-counter" class="quiz-counter">Question 1 of 10</p>
+              <h3 id="question-title" class="quiz-title">Loading question...</h3>
+              <p id="question-helper" class="quiz-helper">Single choice</p>
+            </div>
+            <span class="live-badge">Live</span>
+          </div>
+
+          <div class="progress-track" aria-hidden="true">
+            <div id="progress-bar" class="progress-bar"></div>
+          </div>
+
+          <div id="options-wrap" class="options-wrap"></div>
+
+          <div class="quiz-actions">
+            <button id="back-btn" class="btn btn-secondary btn-small" type="button">Back</button>
+            <button id="next-btn" class="btn btn-primary btn-small" type="button">Next Question</button>
+          </div>
+        </div>
+
+        <!-- ===================================================
+             RESULT SECTION
+             Hidden until the quiz is completed.
+             =================================================== -->
+        <section id="result-section" class="result-section is-hidden" aria-live="polite">
+          <div class="result-card glass">
+            <div class="result-header">
+              <div>
+                <p class="result-kicker">Your likely fit</p>
+                <h2>Your top career matches</h2>
+              </div>
+              <button id="retake-inline-btn" class="btn btn-secondary btn-small" type="button">Retake</button>
+            </div>
+
+            <p class="result-intro">
+              These are not destiny engraved on stone. They are strong probable fits based on
+              your answers, interests, work style, and motivation patterns.
+            </p>
+
+            <div id="result-list" class="result-list"></div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <!-- =======================================================
+         FOOTER NOTES
+         ======================================================= -->
+    <footer class="site-footer reveal reveal-4">
+      <div class="footer-card glass-soft">
+        <p>
+          Ozioma is a guidance tool, not a crystal ball. Use it to get direction, not to switch off your brain. || &copy; 2026 Chichris
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Main JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>

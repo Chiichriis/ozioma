@@ -1,0 +1,809 @@
+/* ==========================================================
+   OZIOMA STYLESHEET
+   This file controls the layout, colors, animations, theme,
+   responsiveness, cards, buttons, results, and general look.
+   ========================================================== */
+
+/* ==========================================================
+   BASIC RESET
+   Remove browser defaults so the design behaves predictably.
+   ========================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: linear-gradient(135deg, var(--bg-main), var(--bg-alt));
+  color: var(--text-main);
+  transition: background 0.35s ease, color 0.35s ease;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+/* ==========================================================
+   COLOR SYSTEM - LIGHT MODE
+   These variables control the full theme for light mode.
+   ========================================================== */
+:root {
+  --bg-main: #eef5ff;
+  --bg-alt: #f7fbff;
+  --bg-card: rgba(255, 255, 255, 0.62);
+  --bg-card-soft: rgba(255, 255, 255, 0.45);
+  --bg-option: rgba(255, 255, 255, 0.72);
+  --bg-option-hover: #edf4ff;
+  --bg-option-active: rgba(93, 125, 255, 0.14);
+  --text-main: #14213d;
+  --text-soft: #5b6b88;
+  --text-faint: #7b89a3;
+  --border-soft: rgba(255, 255, 255, 0.48);
+  --border-strong: rgba(93, 125, 255, 0.28);
+  --shadow-main: 0 22px 44px rgba(31, 58, 147, 0.12);
+  --shadow-soft: 0 16px 30px rgba(31, 58, 147, 0.08);
+  --primary: #5d7dff;
+  --primary-dark: #4466ef;
+  --primary-soft: rgba(93, 125, 255, 0.12);
+  --success-soft: #e7fff0;
+  --warning-soft: #fff8e7;
+  --loader-bg: linear-gradient(135deg, #edf4ff, #dcecff, #d5e7ff);
+}
+
+/* ==========================================================
+   COLOR SYSTEM - DARK MODE
+   Same structure, different values.
+   ========================================================== */
+body.dark-mode {
+  --bg-main: #09111f;
+  --bg-alt: #0f182c;
+  --bg-card: rgba(17, 25, 43, 0.72);
+  --bg-card-soft: rgba(17, 25, 43, 0.56);
+  --bg-option: rgba(19, 30, 53, 0.88);
+  --bg-option-hover: #172640;
+  --bg-option-active: rgba(122, 162, 255, 0.18);
+  --text-main: #ebf2ff;
+  --text-soft: #a5b4cf;
+  --text-faint: #8f9ab3;
+  --border-soft: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(122, 162, 255, 0.32);
+  --shadow-main: 0 24px 48px rgba(0, 0, 0, 0.44);
+  --shadow-soft: 0 16px 30px rgba(0, 0, 0, 0.3);
+  --primary: #83a9ff;
+  --primary-dark: #688cff;
+  --primary-soft: rgba(122, 162, 255, 0.14);
+  --success-soft: rgba(32, 73, 59, 0.55);
+  --warning-soft: rgba(89, 74, 29, 0.45);
+  --loader-bg: linear-gradient(135deg, #09111f, #0f182c, #182748);
+}
+
+/* ==========================================================
+   GLOBAL UTILITY CLASSES
+   ========================================================== */
+.is-hidden {
+  display: none !important;
+}
+
+.glass {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-main);
+  backdrop-filter: blur(18px);
+}
+
+.glass-soft {
+  background: var(--bg-card-soft);
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(16px);
+}
+
+/* ==========================================================
+   FULLSCREEN LOADER
+   ========================================================== */
+.loader-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--loader-bg);
+}
+
+.loader-box {
+  position: relative;
+  text-align: center;
+  animation: loaderAppear 0.9s ease forwards;
+}
+
+.loader-orbit {
+  width: 116px;
+  height: 116px;
+  border-radius: 50%;
+  border: 6px solid rgba(255, 255, 255, 0.28);
+  border-top-color: var(--primary);
+  margin: 0 auto 20px;
+  animation: spin 1s linear infinite;
+}
+
+.loader-core {
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.95), rgba(93,125,255,0.28));
+  filter: blur(0.2px);
+  animation: pulseCore 2s ease-in-out infinite;
+}
+
+.loader-title {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  margin-bottom: 8px;
+}
+
+.loader-text {
+  color: var(--text-soft);
+  font-size: 1rem;
+}
+
+/* ==========================================================
+   APP SHELL
+   ========================================================== */
+.app-shell {
+  position: relative;
+  width: min(1180px, 92%);
+  margin: 0 auto;
+  padding: 28px 0 42px;
+}
+
+/* ==========================================================
+   BACKGROUND AURORA BLOBS
+   Decorative calm motion in the background.
+   ========================================================== */
+.bg-aurora {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.aurora {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(44px);
+  opacity: 0.42;
+  animation: auroraMove 13s ease-in-out infinite;
+}
+
+.aurora-1 {
+  width: 290px;
+  height: 290px;
+  top: 4%;
+  left: -5%;
+  background: #8dc5ff;
+}
+
+.aurora-2 {
+  width: 240px;
+  height: 240px;
+  right: -3%;
+  top: 48%;
+  background: #c7e9ff;
+  animation-delay: 2s;
+}
+
+.aurora-3 {
+  width: 220px;
+  height: 220px;
+  left: 32%;
+  bottom: 3%;
+  background: #a4caff;
+  animation-delay: 4s;
+}
+
+/* ==========================================================
+   HEADER
+   ========================================================== */
+.site-header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 22px;
+  border-radius: 26px;
+}
+
+.brand-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.site-title {
+  font-size: 1.85rem;
+  font-weight: 800;
+}
+
+.site-subtitle {
+  margin-top: 4px;
+  color: var(--text-soft);
+}
+
+.brand-badge {
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.icon-button {
+  width: 52px;
+  height: 52px;
+  border: none;
+  border-radius: 50%;
+  background: var(--bg-card-soft);
+  color: var(--text-main);
+  cursor: pointer;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+
+.icon-button:hover {
+  transform: rotate(12deg) scale(1.06);
+}
+
+.icon-button:focus-visible,
+.btn:focus-visible,
+.option-btn:focus-visible {
+  outline: 3px solid rgba(93, 125, 255, 0.28);
+  outline-offset: 3px;
+}
+
+/* ==========================================================
+   MAIN GRID
+   ========================================================== */
+.main-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1.02fr 0.98fr;
+  gap: 34px;
+  align-items: start;
+  margin-top: 36px;
+}
+
+/* ==========================================================
+   HERO PANEL
+   ========================================================== */
+.hero-panel {
+  display: grid;
+  gap: 24px;
+}
+
+.hero-pill {
+  width: fit-content;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  border: 1px solid var(--border-strong);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.hero-title {
+  font-size: clamp(2.25rem, 5vw, 4.2rem);
+  line-height: 1.07;
+  font-weight: 800;
+  max-width: 12ch;
+}
+
+.hero-text {
+  max-width: 62ch;
+  color: var(--text-soft);
+  line-height: 1.8;
+  font-size: 1.03rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+/* ==========================================================
+   BUTTONS
+   ========================================================== */
+.btn {
+  border: none;
+  border-radius: 18px;
+  padding: 14px 22px;
+  font-size: 0.97rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+}
+
+.btn-primary {
+  color: white;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  box-shadow: 0 16px 26px rgba(93, 125, 255, 0.24);
+}
+
+.btn-secondary {
+  color: var(--text-main);
+  background: var(--bg-card-soft);
+  border: 1px solid var(--border-soft);
+}
+
+.btn-small {
+  padding: 12px 18px;
+  font-size: 0.92rem;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ==========================================================
+   HERO STATS
+   ========================================================== */
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.stat-card {
+  padding: 20px 18px;
+  border-radius: 24px;
+}
+
+.stat-card h3 {
+  font-size: 1.7rem;
+  margin-bottom: 8px;
+}
+
+.stat-card p {
+  color: var(--text-soft);
+  font-size: 0.95rem;
+}
+
+.float-card {
+  animation: gentleFloat 4.3s ease-in-out infinite;
+}
+
+.float-delay-1 {
+  animation-delay: 0.9s;
+}
+
+.float-delay-2 {
+  animation-delay: 1.6s;
+}
+
+/* ==========================================================
+   INFO CARD
+   ========================================================== */
+.insight-card {
+  padding: 22px;
+  border-radius: 26px;
+}
+
+.insight-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.insight-head i {
+  color: var(--primary);
+}
+
+.insight-head h3 {
+  font-size: 1.05rem;
+}
+
+.insight-list {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  color: var(--text-soft);
+}
+
+.insight-list li {
+  position: relative;
+  padding-left: 18px;
+  line-height: 1.65;
+}
+
+.insight-list li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: var(--primary);
+  font-weight: 800;
+}
+
+/* ==========================================================
+   QUIZ PANEL
+   ========================================================== */
+.quiz-panel {
+  display: grid;
+  gap: 24px;
+}
+
+.quiz-card,
+.result-card {
+  border-radius: 30px;
+  padding: 28px;
+}
+
+.quiz-top,
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.quiz-counter,
+.result-kicker {
+  color: var(--text-soft);
+  font-size: 0.9rem;
+  margin-bottom: 7px;
+}
+
+.quiz-title {
+  font-size: 1.42rem;
+  margin-bottom: 8px;
+  line-height: 1.35;
+}
+
+.quiz-helper {
+  color: var(--primary);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.live-badge {
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: var(--text-main);
+  color: var(--bg-main);
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+/* ==========================================================
+   PROGRESS BAR
+   ========================================================== */
+.progress-track {
+  width: 100%;
+  height: 10px;
+  margin: 22px 0 24px;
+  border-radius: 999px;
+  background: rgba(170, 182, 209, 0.24);
+  overflow: hidden;
+}
+
+.progress-bar {
+  width: 0%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--primary), #8fc6ff);
+  transition: width 0.35s ease;
+  animation: glowProgress 2.2s ease-in-out infinite alternate;
+}
+
+/* ==========================================================
+   ANSWER OPTIONS
+   ========================================================== */
+.options-wrap {
+  display: grid;
+  gap: 12px;
+}
+
+.option-btn {
+  width: 100%;
+  border: 1px solid var(--border-soft);
+  background: var(--bg-option);
+  color: var(--text-main);
+  padding: 16px 18px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.22s ease, background 0.22s ease, border 0.22s ease, box-shadow 0.22s ease;
+}
+
+.option-btn:hover {
+  transform: translateX(5px);
+  background: var(--bg-option-hover);
+  border-color: var(--border-strong);
+}
+
+.option-btn.is-active {
+  background: var(--bg-option-active);
+  border-color: var(--primary);
+  box-shadow: 0 10px 22px rgba(93, 125, 255, 0.14);
+  transform: translateX(5px);
+}
+
+.option-btn i {
+  width: 20px;
+  color: var(--primary);
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.option-text-wrap {
+  display: grid;
+  gap: 2px;
+}
+
+.option-title {
+  font-weight: 700;
+}
+
+.option-note {
+  font-size: 0.84rem;
+  color: var(--text-faint);
+}
+
+.quiz-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+/* ==========================================================
+   RESULTS
+   ========================================================== */
+.result-section {
+  margin-top: 4px;
+}
+
+.result-intro {
+  margin: 16px 0 22px;
+  color: var(--text-soft);
+  line-height: 1.75;
+}
+
+.result-list {
+  display: grid;
+  gap: 18px;
+}
+
+.result-item {
+  border-radius: 24px;
+  padding: 20px;
+  background: var(--bg-card-soft);
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-soft);
+}
+
+.result-item-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.result-item h3 {
+  font-size: 1.18rem;
+}
+
+.result-score {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: var(--success-soft);
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+
+.result-block {
+  margin-top: 10px;
+}
+
+.result-label {
+  display: inline-block;
+  margin-bottom: 6px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--primary-dark);
+}
+
+.result-text {
+  color: var(--text-soft);
+  line-height: 1.75;
+}
+
+.result-bullets {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  color: var(--text-soft);
+}
+
+.result-bullets li {
+  position: relative;
+  padding-left: 18px;
+  line-height: 1.65;
+}
+
+.result-bullets li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: var(--primary);
+  font-weight: 800;
+}
+
+/* ==========================================================
+   FOOTER
+   ========================================================== */
+.site-footer {
+  position: relative;
+  z-index: 2;
+  margin-top: 28px;
+}
+
+.footer-card {
+  border-radius: 24px;
+  padding: 18px 20px;
+  color: var(--text-soft);
+  line-height: 1.7;
+}
+
+/* ==========================================================
+   REVEAL ANIMATIONS
+   These make sections enter softly when the app appears.
+   ========================================================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  animation: revealUp 0.95s ease forwards;
+}
+
+.reveal-1 { animation-delay: 0.12s; }
+.reveal-2 { animation-delay: 0.24s; }
+.reveal-3 { animation-delay: 0.36s; }
+.reveal-4 { animation-delay: 0.48s; }
+
+/* ==========================================================
+   KEYFRAMES
+   ========================================================== */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulseCore {
+  0%, 100% { transform: translateX(-50%) scale(1); opacity: 1; }
+  50% { transform: translateX(-50%) scale(1.08); opacity: 0.84; }
+}
+
+@keyframes loaderAppear {
+  from { opacity: 0; transform: scale(0.94); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes auroraMove {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(18px, -26px) scale(1.08); }
+}
+
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes glowProgress {
+  from { filter: brightness(1); }
+  to { filter: brightness(1.18); }
+}
+
+@keyframes revealUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================
+   RESPONSIVE LAYOUT
+   ========================================================== */
+@media (max-width: 1040px) {
+  .main-grid,
+  .hero-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-title {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 700px) {
+  .app-shell {
+    width: 94%;
+    padding-top: 18px;
+  }
+
+  .site-header,
+  .quiz-card,
+  .result-card {
+    padding: 20px;
+    border-radius: 24px;
+  }
+
+  .quiz-top,
+  .result-header,
+  .site-header,
+  .quiz-actions,
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn,
+  .btn-small,
+  .icon-button {
+    width: 100%;
+  }
+
+  .icon-button {
+    border-radius: 18px;
+    height: 50px;
+  }
+
+  .hero-title {
+    font-size: clamp(2rem, 11vw, 3rem);
+  }
+}

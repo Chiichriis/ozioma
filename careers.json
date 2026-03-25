@@ -1,0 +1,923 @@
+{
+  "questions": [
+    {
+      "id": 1,
+      "text": "What do you enjoy more?",
+      "type": "single",
+      "helper": "Pick one answer.",
+      "options": [
+        {
+          "text": "Talking to people",
+          "note": "conversations, people, emotions",
+          "icon": "fa-users",
+          "weights": {
+            "counseling_psychology": 3,
+            "teaching_education": 2,
+            "human_resources": 2,
+            "sales_business_development": 2,
+            "public_relations": 2,
+            "customer_success": 2
+          }
+        },
+        {
+          "text": "Working with ideas",
+          "note": "thinking, concepts, patterns",
+          "icon": "fa-lightbulb",
+          "weights": {
+            "research_analysis": 3,
+            "software_development": 2,
+            "data_analytics": 2,
+            "policy_governance": 2,
+            "product_management": 2,
+            "technical_writing": 2
+          }
+        },
+        {
+          "text": "Creating something new",
+          "note": "design, content, imagination",
+          "icon": "fa-paintbrush",
+          "weights": {
+            "ui_ux_design": 3,
+            "graphic_design_branding": 3,
+            "content_media": 2,
+            "writing_communication": 2,
+            "digital_marketing": 2,
+            "entrepreneurship_business": 1
+          }
+        },
+        {
+          "text": "Solving practical problems",
+          "note": "systems, tools, useful fixes",
+          "icon": "fa-puzzle-piece",
+          "weights": {
+            "engineering_technical": 3,
+            "software_development": 2,
+            "cybersecurity": 2,
+            "project_management_operations": 2,
+            "data_analytics": 1,
+            "product_management": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "text": "Which school or work activity feels easier for you?",
+      "type": "single",
+      "helper": "Pick one answer.",
+      "options": [
+        {
+          "text": "Explaining things to others",
+          "note": "teaching, guidance, clarity",
+          "icon": "fa-chalkboard-user",
+          "weights": {
+            "teaching_education": 3,
+            "customer_success": 2,
+            "counseling_psychology": 2,
+            "human_resources": 1,
+            "writing_communication": 1
+          }
+        },
+        {
+          "text": "Writing or speaking",
+          "note": "words, storytelling, expression",
+          "icon": "fa-pen-nib",
+          "weights": {
+            "writing_communication": 3,
+            "content_media": 2,
+            "public_relations": 2,
+            "digital_marketing": 2,
+            "technical_writing": 2,
+            "law_legal_support": 1
+          }
+        },
+        {
+          "text": "Maths or logic",
+          "note": "numbers, systems, structure",
+          "icon": "fa-calculator",
+          "weights": {
+            "data_analytics": 3,
+            "software_development": 2,
+            "engineering_technical": 2,
+            "finance_accounting": 2,
+            "cybersecurity": 2,
+            "research_analysis": 1
+          }
+        },
+        {
+          "text": "Art or making things look nice",
+          "note": "visual taste, aesthetics, style",
+          "icon": "fa-wand-magic-sparkles",
+          "weights": {
+            "ui_ux_design": 3,
+            "graphic_design_branding": 3,
+            "fashion_beauty_creative": 2,
+            "content_media": 1,
+            "digital_marketing": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "text": "Pick the things that sound like you.",
+      "type": "multi",
+      "helper": "You can choose more than one.",
+      "options": [
+        {
+          "text": "I like helping people",
+          "note": "support, care, empathy",
+          "icon": "fa-hand-holding-heart",
+          "weights": {
+            "counseling_psychology": 3,
+            "teaching_education": 2,
+            "healthcare_public_health": 2,
+            "human_resources": 2,
+            "customer_success": 2,
+            "social_impact_community": 2
+          }
+        },
+        {
+          "text": "I like building or fixing things",
+          "note": "hands-on, systems, repair",
+          "icon": "fa-hammer",
+          "weights": {
+            "engineering_technical": 3,
+            "software_development": 1,
+            "cybersecurity": 1,
+            "project_management_operations": 1,
+            "entrepreneurship_business": 1
+          }
+        },
+        {
+          "text": "I like organizing people or tasks",
+          "note": "structure, coordination, control",
+          "icon": "fa-list-check",
+          "weights": {
+            "project_management_operations": 3,
+            "human_resources": 2,
+            "product_management": 2,
+            "administration_operations": 2,
+            "event_management_hospitality": 1
+          }
+        },
+        {
+          "text": "I like expressing myself",
+          "note": "voice, presence, expression",
+          "icon": "fa-microphone-lines",
+          "weights": {
+            "content_media": 3,
+            "writing_communication": 2,
+            "public_relations": 2,
+            "digital_marketing": 2,
+            "graphic_design_branding": 1,
+            "fashion_beauty_creative": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "text": "What kind of work would tire you the least?",
+      "type": "single",
+      "helper": "Pick one answer.",
+      "options": [
+        {
+          "text": "Working with people all day",
+          "note": "constant interaction",
+          "icon": "fa-people-group",
+          "weights": {
+            "human_resources": 3,
+            "sales_business_development": 2,
+            "customer_success": 2,
+            "counseling_psychology": 2,
+            "public_relations": 2,
+            "teaching_education": 1
+          }
+        },
+        {
+          "text": "Working quietly on a screen",
+          "note": "deep focus, low noise",
+          "icon": "fa-laptop-code",
+          "weights": {
+            "software_development": 3,
+            "data_analytics": 3,
+            "cybersecurity": 2,
+            "ui_ux_design": 2,
+            "technical_writing": 2,
+            "research_analysis": 2
+          }
+        },
+        {
+          "text": "Moving around and handling practical tasks",
+          "note": "active, real-world work",
+          "icon": "fa-screwdriver-wrench",
+          "weights": {
+            "engineering_technical": 3,
+            "real_estate_built_environment": 2,
+            "logistics_supply_chain": 2,
+            "event_management_hospitality": 2,
+            "healthcare_public_health": 1,
+            "project_management_operations": 1
+          }
+        },
+        {
+          "text": "Creating or presenting ideas",
+          "note": "visibility, expression, persuasion",
+          "icon": "fa-bullhorn",
+          "weights": {
+            "digital_marketing": 3,
+            "public_relations": 3,
+            "content_media": 2,
+            "sales_business_development": 2,
+            "writing_communication": 1,
+            "entrepreneurship_business": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "text": "What do people usually notice about you?",
+      "type": "single",
+      "helper": "Pick the one that feels closest.",
+      "options": [
+        {
+          "text": "You are calm and you listen well",
+          "note": "steady, patient, thoughtful",
+          "icon": "fa-ear-listen",
+          "weights": {
+            "counseling_psychology": 3,
+            "human_resources": 2,
+            "customer_success": 2,
+            "teaching_education": 1,
+            "social_impact_community": 1
+          }
+        },
+        {
+          "text": "You are creative",
+          "note": "ideas, visuals, originality",
+          "icon": "fa-star",
+          "weights": {
+            "ui_ux_design": 2,
+            "graphic_design_branding": 3,
+            "content_media": 2,
+            "writing_communication": 2,
+            "fashion_beauty_creative": 2
+          }
+        },
+        {
+          "text": "You are smart with systems or details",
+          "note": "structure, precision, process",
+          "icon": "fa-gears",
+          "weights": {
+            "software_development": 3,
+            "data_analytics": 2,
+            "finance_accounting": 2,
+            "cybersecurity": 2,
+            "administration_operations": 1,
+            "engineering_technical": 2
+          }
+        },
+        {
+          "text": "You can lead or influence people",
+          "note": "presence, initiative, direction",
+          "icon": "fa-crown",
+          "weights": {
+            "entrepreneurship_business": 3,
+            "project_management_operations": 2,
+            "sales_business_development": 2,
+            "public_relations": 1,
+            "product_management": 2,
+            "policy_governance": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "text": "Choose all that matter to you in a future job.",
+      "type": "multi",
+      "helper": "Choose all that matter.",
+      "options": [
+        {
+          "text": "Good income",
+          "note": "earning power matters to me",
+          "icon": "fa-money-bill-wave",
+          "weights": {
+            "software_development": 2,
+            "data_analytics": 2,
+            "finance_accounting": 2,
+            "sales_business_development": 2,
+            "entrepreneurship_business": 2,
+            "cybersecurity": 2,
+            "product_management": 1
+          }
+        },
+        {
+          "text": "Helping people",
+          "note": "impact matters to me",
+          "icon": "fa-heart",
+          "weights": {
+            "counseling_psychology": 3,
+            "teaching_education": 2,
+            "healthcare_public_health": 2,
+            "social_impact_community": 2,
+            "customer_success": 1
+          }
+        },
+        {
+          "text": "Freedom and flexibility",
+          "note": "I want room to move",
+          "icon": "fa-dove",
+          "weights": {
+            "entrepreneurship_business": 3,
+            "content_media": 2,
+            "writing_communication": 2,
+            "graphic_design_branding": 1,
+            "digital_marketing": 1,
+            "ui_ux_design": 1
+          }
+        },
+        {
+          "text": "Being respected for your knowledge",
+          "note": "expertise matters to me",
+          "icon": "fa-award",
+          "weights": {
+            "research_analysis": 3,
+            "software_development": 1,
+            "teaching_education": 1,
+            "finance_accounting": 1,
+            "law_legal_support": 2,
+            "healthcare_public_health": 1,
+            "policy_governance": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "text": "Which one sounds most fun?",
+      "type": "single",
+      "helper": "Pick one answer.",
+      "options": [
+        {
+          "text": "Teaching something you know",
+          "note": "guiding, explaining, helping others understand",
+          "icon": "fa-book-open-reader",
+          "weights": {
+            "teaching_education": 3,
+            "customer_success": 2,
+            "counseling_psychology": 1,
+            "technical_writing": 1,
+            "social_impact_community": 1
+          }
+        },
+        {
+          "text": "Making a brand or idea popular",
+          "note": "attention, growth, influence",
+          "icon": "fa-chart-line",
+          "weights": {
+            "digital_marketing": 3,
+            "public_relations": 2,
+            "sales_business_development": 2,
+            "content_media": 2,
+            "entrepreneurship_business": 1
+          }
+        },
+        {
+          "text": "Designing something beautiful",
+          "note": "visuals, presentation, polish",
+          "icon": "fa-palette",
+          "weights": {
+            "ui_ux_design": 3,
+            "graphic_design_branding": 3,
+            "fashion_beauty_creative": 2,
+            "content_media": 1
+          }
+        },
+        {
+          "text": "Making software or tools work better",
+          "note": "systems, performance, structure",
+          "icon": "fa-code",
+          "weights": {
+            "software_development": 3,
+            "cybersecurity": 2,
+            "engineering_technical": 2,
+            "product_management": 1,
+            "data_analytics": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "text": "Pick the things you can handle well.",
+      "type": "multi",
+      "helper": "You can choose more than one.",
+      "options": [
+        {
+          "text": "Listening to people's problems",
+          "note": "patience, empathy, calm",
+          "icon": "fa-comments",
+          "weights": {
+            "counseling_psychology": 3,
+            "human_resources": 2,
+            "customer_success": 2,
+            "social_impact_community": 1
+          }
+        },
+        {
+          "text": "Long screen time and deep focus",
+          "note": "concentration, digital work",
+          "icon": "fa-desktop",
+          "weights": {
+            "software_development": 2,
+            "data_analytics": 2,
+            "ui_ux_design": 1,
+            "research_analysis": 2,
+            "technical_writing": 1,
+            "cybersecurity": 2
+          }
+        },
+        {
+          "text": "Deadlines and pressure",
+          "note": "pace, urgency, responsibility",
+          "icon": "fa-clock",
+          "weights": {
+            "project_management_operations": 3,
+            "sales_business_development": 2,
+            "digital_marketing": 1,
+            "entrepreneurship_business": 2,
+            "event_management_hospitality": 2,
+            "administration_operations": 1
+          }
+        },
+        {
+          "text": "Trying new ideas and taking risks",
+          "note": "experimentation, initiative, boldness",
+          "icon": "fa-rocket",
+          "weights": {
+            "entrepreneurship_business": 3,
+            "product_management": 2,
+            "content_media": 1,
+            "sales_business_development": 1,
+            "digital_marketing": 1,
+            "real_estate_built_environment": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "text": "What do you usually enjoy watching, reading, or learning about?",
+      "type": "single",
+      "helper": "Pick one answer.",
+      "options": [
+        {
+          "text": "People, life, emotions, relationships",
+          "note": "human stories and behaviour",
+          "icon": "fa-user-group",
+          "weights": {
+            "counseling_psychology": 3,
+            "human_resources": 2,
+            "teaching_education": 1,
+            "public_relations": 1,
+            "social_impact_community": 2,
+            "customer_success": 1
+          }
+        },
+        {
+          "text": "Business, money, growth",
+          "note": "markets, opportunities, results",
+          "icon": "fa-briefcase",
+          "weights": {
+            "entrepreneurship_business": 3,
+            "sales_business_development": 2,
+            "finance_accounting": 2,
+            "digital_marketing": 1,
+            "product_management": 1,
+            "real_estate_built_environment": 2
+          }
+        },
+        {
+          "text": "Technology, gadgets, systems",
+          "note": "tools, systems, future tech",
+          "icon": "fa-microchip",
+          "weights": {
+            "software_development": 3,
+            "cybersecurity": 3,
+            "engineering_technical": 2,
+            "data_analytics": 2,
+            "product_management": 1,
+            "technical_writing": 1
+          }
+        },
+        {
+          "text": "Stories, art, visuals, expression",
+          "note": "creativity, content, visual language",
+          "icon": "fa-photo-film",
+          "weights": {
+            "content_media": 3,
+            "writing_communication": 2,
+            "graphic_design_branding": 2,
+            "ui_ux_design": 1,
+            "fashion_beauty_creative": 2,
+            "public_relations": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "text": "Which type of result would make you proudest?",
+      "type": "single",
+      "helper": "Pick one answer.",
+      "options": [
+        {
+          "text": "Someone's life improved because of you",
+          "note": "human impact",
+          "icon": "fa-hands-holding-child",
+          "weights": {
+            "counseling_psychology": 3,
+            "teaching_education": 3,
+            "healthcare_public_health": 2,
+            "social_impact_community": 2,
+            "customer_success": 1
+          }
+        },
+        {
+          "text": "You built something useful",
+          "note": "practical, functional value",
+          "icon": "fa-toolbox",
+          "weights": {
+            "engineering_technical": 3,
+            "software_development": 2,
+            "product_management": 1,
+            "entrepreneurship_business": 1,
+            "cybersecurity": 1,
+            "real_estate_built_environment": 1
+          }
+        },
+        {
+          "text": "You created something beautiful or powerful",
+          "note": "creative pride",
+          "icon": "fa-wand-magic",
+          "weights": {
+            "ui_ux_design": 2,
+            "graphic_design_branding": 3,
+            "writing_communication": 2,
+            "content_media": 2,
+            "fashion_beauty_creative": 2
+          }
+        },
+        {
+          "text": "You made a smart decision that worked",
+          "note": "judgment, strategy, clear thinking",
+          "icon": "fa-chess",
+          "weights": {
+            "data_analytics": 3,
+            "research_analysis": 2,
+            "finance_accounting": 2,
+            "project_management_operations": 2,
+            "policy_governance": 2,
+            "product_management": 1,
+            "law_legal_support": 1
+          }
+        }
+      ]
+    }
+  ],
+  "careers": {
+    "administration_operations": {
+      "title": "Administration / Operations",
+      "summary": "Good for people who like order, coordination, structure, and keeping work from turning into chaos.",
+      "why": "Your answers suggest you can handle process, structure, follow-through, and everyday coordination better than many people who just like vibes and confusion.",
+      "watchOut": "This path can become repetitive if you hate routine or detail-heavy work.",
+      "startSteps": [
+        "Learn spreadsheets, documents, scheduling, and basic business tools.",
+        "Practice organizing tasks, files, workflows, or small events.",
+        "Explore office administration, operations support, or virtual assistant roles."
+      ]
+    },
+    "content_media": {
+      "title": "Content / Media",
+      "summary": "Good for expressive people who enjoy storytelling, visibility, audience engagement, or creative communication.",
+      "why": "Your pattern points toward expression, creativity, and comfort with ideas that need to be seen, heard, or felt by other people.",
+      "watchOut": "This field looks glamorous online, but inconsistency kills careers here fast.",
+      "startSteps": [
+        "Pick one format first: writing, video, audio, or short-form content.",
+        "Create a small portfolio on social platforms or a basic website.",
+        "Study content strategy, editing, storytelling, and audience growth."
+      ]
+    },
+    "counseling_psychology": {
+      "title": "Counseling / Psychology",
+      "summary": "Good for calm, observant people who listen well and care about how people think, feel, and behave.",
+      "why": "Your answers consistently lean toward empathy, listening, people-awareness, and meaningful human support.",
+      "watchOut": "You need emotional boundaries here. Caring is good. Carrying everybody's problems on your head is not.",
+      "startSteps": [
+        "Read beginner materials on psychology, mental health, and communication.",
+        "Build listening, empathy, and boundary-setting skills.",
+        "Explore psychology, guidance and counseling, or mental health support pathways."
+      ]
+    },
+    "customer_success": {
+      "title": "Customer Success / Client Support",
+      "summary": "Good for people who enjoy helping users, solving issues, and making sure others actually succeed with a product or service.",
+      "why": "You show signs of patience, explanation skill, empathy, and the ability to guide people without losing your mind too quickly.",
+      "watchOut": "If you hate repeated questions or difficult people, this path will test your blood pressure.",
+      "startSteps": [
+        "Learn email communication, issue resolution, and CRM basics.",
+        "Practice explaining things simply and clearly.",
+        "Look into customer support, onboarding, and success roles in tech or service businesses."
+      ]
+    },
+    "cybersecurity": {
+      "title": "Cybersecurity",
+      "summary": "Good for people who like systems, details, digital defense, and structured problem-solving.",
+      "why": "Your responses point to logic, screen comfort, technical curiosity, and interest in how systems work and fail.",
+      "watchOut": "Do not enter because it sounds cool on LinkedIn. It requires real study and constant updating.",
+      "startSteps": [
+        "Learn networking, operating systems, and basic security principles.",
+        "Practice on safe labs and beginner cybersecurity platforms.",
+        "Study security paths like SOC analyst, GRC, or security engineering."
+      ]
+    },
+    "data_analytics": {
+      "title": "Data / Analytics",
+      "summary": "Good for people who like patterns, numbers, structure, and making sense of information.",
+      "why": "You appear comfortable with logic, detail, careful thinking, and work that turns raw information into smart decisions.",
+      "watchOut": "If you hate patience, accuracy, or repetitive analysis, this can become boring very quickly.",
+      "startSteps": [
+        "Start with spreadsheets, charts, and basic statistics.",
+        "Learn SQL and a data tool like Excel, Power BI, or Python.",
+        "Build simple projects using real datasets and explain your insights clearly."
+      ]
+    },
+    "digital_marketing": {
+      "title": "Digital Marketing",
+      "summary": "Good for people who like attention, growth, messaging, campaigns, and helping ideas reach the right audience.",
+      "why": "Your profile suggests interest in persuasion, visibility, creativity, and results-driven communication.",
+      "watchOut": "This field changes fast. If you refuse to learn continuously, the market will ignore you.",
+      "startSteps": [
+        "Learn social media, email marketing, content strategy, and basic ads.",
+        "Practice writing hooks, campaign ideas, and audience targeting.",
+        "Run small personal or mock campaigns and track results."
+      ]
+    },
+    "engineering_technical": {
+      "title": "Engineering / Technical Work",
+      "summary": "Good for people who like building, fixing, systems, and practical problem-solving.",
+      "why": "Your answers show a strong pull toward useful work, structure, functional thinking, and real-world problem solving.",
+      "watchOut": "This path can be demanding and detail-heavy. Guesswork and laziness do not survive here.",
+      "startSteps": [
+        "Identify your area: electrical, mechanical, civil, network, or technical support.",
+        "Build math, systems thinking, and practical troubleshooting skills.",
+        "Use projects, labs, or apprenticeships to gain real experience."
+      ]
+    },
+    "entrepreneurship_business": {
+      "title": "Entrepreneurship / Business",
+      "summary": "Good for people who like ownership, initiative, flexibility, and creating value through ideas or ventures.",
+      "why": "Your answers suggest leadership energy, risk tolerance, and interest in growth, freedom, and building things your own way.",
+      "watchOut": "Business is not motivational quotes and profile pictures. It is problem-solving, pressure, and repeated correction.",
+      "startSteps": [
+        "Study basic business models, sales, customer problems, and simple accounting.",
+        "Test one small idea before dreaming about an empire.",
+        "Learn to validate demand before spending serious money."
+      ]
+    },
+    "event_management_hospitality": {
+      "title": "Event Management / Hospitality",
+      "summary": "Good for energetic people who can coordinate people, movement, timing, and service under pressure.",
+      "why": "You seem able to handle activity, deadlines, and real-world coordination rather than only quiet solo work.",
+      "watchOut": "This work can be stressful, unpredictable, and physically draining. Pretty Instagram photos do not show that part.",
+      "startSteps": [
+        "Practice planning, logistics, timing, and guest or client experience.",
+        "Volunteer on events or support small hospitality operations.",
+        "Learn vendor coordination, budgeting, and checklists."
+      ]
+    },
+    "fashion_beauty_creative": {
+      "title": "Fashion / Beauty / Creative Craft",
+      "summary": "Good for people with aesthetic sense, taste, styling instincts, and interest in appearance, presentation, and visual identity.",
+      "why": "Your answers suggest strong creative energy and visual sensitivity that can translate into style-based work.",
+      "watchOut": "Talent helps, but portfolio, consistency, and client trust matter far more than random compliments.",
+      "startSteps": [
+        "Choose a lane: fashion design, styling, makeup, hair, or beauty branding.",
+        "Practice visibly and document your work properly.",
+        "Learn presentation, client service, and business basics."
+      ]
+    },
+    "finance_accounting": {
+      "title": "Finance / Accounting",
+      "summary": "Good for people who like numbers, order, records, accuracy, and financial decision-making.",
+      "why": "You show signs of structure, numerical comfort, careful thinking, and respect for logic and accountability.",
+      "watchOut": "If you are careless with details, this path will expose you brutally.",
+      "startSteps": [
+        "Learn basic accounting, budgeting, and financial statements.",
+        "Get comfortable with spreadsheets and financial software.",
+        "Explore accounting, bookkeeping, finance analysis, or audit pathways."
+      ]
+    },
+    "graphic_design_branding": {
+      "title": "Graphic Design / Branding",
+      "summary": "Good for people who like visuals, layout, identity, creative direction, and making ideas look clear and attractive.",
+      "why": "You repeatedly lean toward visual creation, creative expression, and shaping how things are seen.",
+      "watchOut": "Pretty work is not enough. You need communication, strategy, and an actual portfolio, not just random Canva energy.",
+      "startSteps": [
+        "Learn typography, layout, color, and visual hierarchy.",
+        "Practice by redesigning real-world posters, brands, or social posts.",
+        "Build a portfolio that shows range and thinking, not just decoration."
+      ]
+    },
+    "healthcare_public_health": {
+      "title": "Healthcare / Public Health",
+      "summary": "Good for people who want human impact, service, care, and meaningful contribution to wellbeing.",
+      "why": "Your results show concern for people, real-world usefulness, and work that improves lives in direct ways.",
+      "watchOut": "This field can be emotionally and physically demanding. Good intentions alone are not enough.",
+      "startSteps": [
+        "Explore health-related roles that match your strength level and training timeline.",
+        "Read about patient care, public health, community health, or health administration.",
+        "Identify formal study or certification routes early."
+      ]
+    },
+    "human_resources": {
+      "title": "Human Resources / People Operations",
+      "summary": "Good for people who can balance empathy, structure, communication, and people management.",
+      "why": "You seem people-aware, fairly organized, and able to handle interpersonal issues with more maturity than average.",
+      "watchOut": "HR is not just smiling and sending emails. It also involves conflict, policy, and uncomfortable conversations.",
+      "startSteps": [
+        "Learn communication, conflict handling, and basic workplace policy.",
+        "Study hiring, onboarding, performance support, and workplace documentation.",
+        "Look into HR assistant, recruiter, or people operations roles."
+      ]
+    },
+    "law_legal_support": {
+      "title": "Law / Legal Support",
+      "summary": "Good for people who like arguments, logic, rules, careful reading, and serious communication.",
+      "why": "Your results hint at structured thinking, respect for knowledge, and comfort with reasoned decisions.",
+      "watchOut": "This path rewards precision and stamina. If you hate reading, detail, or mental pressure, it will humble you.",
+      "startSteps": [
+        "Strengthen writing, reading, and logical reasoning.",
+        "Explore law, legal research, compliance, or policy support.",
+        "Practice structured argument and evidence-based thinking."
+      ]
+    },
+    "logistics_supply_chain": {
+      "title": "Logistics / Supply Chain",
+      "summary": "Good for people who can think in movement, timing, coordination, delivery, and real-world systems.",
+      "why": "You show signs of process thinking, practical focus, and interest in work that keeps things moving correctly.",
+      "watchOut": "This field can get messy fast when details are ignored. Sloppiness is expensive here.",
+      "startSteps": [
+        "Learn inventory, procurement, distribution, and workflow basics.",
+        "Practice planning and tracking with spreadsheets or simple tools.",
+        "Explore operations, warehouse support, delivery systems, or supply planning roles."
+      ]
+    },
+    "policy_governance": {
+      "title": "Policy / Governance",
+      "summary": "Good for people who care about systems, decisions, public issues, and structured influence.",
+      "why": "You appear thoughtful, strategy-minded, and interested in decisions that shape groups, institutions, or society.",
+      "watchOut": "This path can be slow, political, and frustrating if you expect quick wins and constant excitement.",
+      "startSteps": [
+        "Read public policy, governance, public administration, or civic systems materials.",
+        "Practice research, writing, and structured analysis.",
+        "Explore internships, advocacy work, or governance-related roles."
+      ]
+    },
+    "product_management": {
+      "title": "Product Management",
+      "summary": "Good for people who can connect users, ideas, priorities, teams, and problem-solving.",
+      "why": "Your answers suggest strategic thinking, coordination ability, curiosity, and comfort working across ideas and execution.",
+      "watchOut": "People romanticize this job. In reality, it is meetings, trade-offs, pressure, and responsibility without always getting the credit.",
+      "startSteps": [
+        "Learn user problems, product thinking, prioritization, and basic roadmapping.",
+        "Study how digital or physical products are planned and improved.",
+        "Practice writing simple product improvement ideas or mini case studies."
+      ]
+    },
+    "project_management_operations": {
+      "title": "Project Management / Operations",
+      "summary": "Good for people who can organize work, manage deadlines, align people, and keep projects from collapsing.",
+      "why": "You show strong signals around planning, pressure handling, structure, and getting things done through people and systems.",
+      "watchOut": "You will deal with delays, confusion, and other people's nonsense. Calm is not optional here.",
+      "startSteps": [
+        "Learn task planning, timelines, communication, and risk tracking.",
+        "Use simple tools like Trello, Notion, or spreadsheets to manage projects.",
+        "Practice coordinating small tasks, teams, or events from start to finish."
+      ]
+    },
+    "public_relations": {
+      "title": "Public Relations / Communications",
+      "summary": "Good for people who are expressive, socially aware, message-conscious, and good at shaping perception.",
+      "why": "Your results suggest communication strength, people awareness, and interest in how ideas and reputations are presented.",
+      "watchOut": "This is not just posting nice words. It requires judgment, timing, and careful communication under pressure.",
+      "startSteps": [
+        "Study media communication, brand messaging, and crisis awareness.",
+        "Practice writing public-facing messages and summaries.",
+        "Build communication samples for events, brands, or organizations."
+      ]
+    },
+    "real_estate_built_environment": {
+      "title": "Real Estate / Built Environment",
+      "summary": "Good for people interested in property, space, development, built systems, and practical value.",
+      "why": "Your answers show business interest mixed with practical, real-world orientation and movement-based work.",
+      "watchOut": "This field can be slow, relationship-based, and heavily trust-driven. Empty confidence will not carry you far.",
+      "startSteps": [
+        "Learn property basics, valuation, development, and client communication.",
+        "Study land, housing, facility management, or construction support pathways.",
+        "Observe how deals, projects, or property services actually work."
+      ]
+    },
+    "research_analysis": {
+      "title": "Research / Analysis",
+      "summary": "Good for curious people who like digging into ideas, evidence, patterns, and careful conclusions.",
+      "why": "You lean toward thoughtful work, logic, curiosity, and information-driven understanding rather than pure noise or performance.",
+      "watchOut": "If you want constant excitement and instant results, research may feel painfully slow.",
+      "startSteps": [
+        "Practice reading, note-taking, summarizing, and evidence-based writing.",
+        "Learn how to ask questions, compare sources, and organize findings.",
+        "Explore academic research, market research, policy research, or analyst roles."
+      ]
+    },
+    "sales_business_development": {
+      "title": "Sales / Business Development",
+      "summary": "Good for persuasive people who can connect with others, spot opportunities, and turn conversations into outcomes.",
+      "why": "Your profile suggests people comfort, influence, growth orientation, and tolerance for interaction and targets.",
+      "watchOut": "If rejection ruins your mood every day, this field will eat your confidence for breakfast.",
+      "startSteps": [
+        "Learn customer pain points, offers, objections, and follow-up.",
+        "Practice clear communication and confident conversation.",
+        "Study sales, partnerships, business development, or account management pathways."
+      ]
+    },
+    "social_impact_community": {
+      "title": "Social Impact / Community Work",
+      "summary": "Good for people driven by service, community growth, development, and practical human impact.",
+      "why": "You clearly care about people and meaningful outcomes, not just money or prestige.",
+      "watchOut": "Purpose is beautiful, but burnout is real. You still need structure, funding awareness, and boundaries.",
+      "startSteps": [
+        "Explore NGOs, community projects, advocacy groups, or development programs.",
+        "Learn communication, field coordination, and basic project support.",
+        "Volunteer or observe community-centered work in practice."
+      ]
+    },
+    "software_development": {
+      "title": "Software / Tech",
+      "summary": "Good for people who enjoy systems, screens, problem-solving, building tools, and logical work.",
+      "why": "You repeatedly showed signs of technical curiosity, screen comfort, deep focus, and interest in structure and useful solutions.",
+      "watchOut": "Do not choose this because social media said it prints money. If you hate sustained learning, it will deal with you.",
+      "startSteps": [
+        "Learn web basics: HTML, CSS, and JavaScript, or start with another beginner-friendly path.",
+        "Build small projects instead of just watching tutorials forever.",
+        "Understand problem-solving, debugging, and version control early."
+      ]
+    },
+    "teaching_education": {
+      "title": "Teaching / Education",
+      "summary": "Good for people who enjoy explaining, guiding, making things easier to understand, and helping others grow.",
+      "why": "Your pattern strongly suggests patience, communication, clarity, and the desire to help people actually understand things.",
+      "watchOut": "Teaching is meaningful, but it is not effortless. It requires energy, repetition, and emotional strength.",
+      "startSteps": [
+        "Practice explaining simple ideas clearly in speech or writing.",
+        "Explore tutoring, teaching, training, or educational content creation.",
+        "Learn lesson planning, learner support, and communication basics."
+      ]
+    },
+    "technical_writing": {
+      "title": "Technical Writing / Documentation",
+      "summary": "Good for people who like clarity, structure, explanation, and turning complex things into understandable words.",
+      "why": "You show a useful mix of logic, communication, and patience, which is rare and very valuable.",
+      "watchOut": "This path is not noisy or flashy, so many people ignore it. That is exactly why serious communicators can do well here.",
+      "startSteps": [
+        "Practice writing instructions, guides, and structured explanations.",
+        "Learn documentation basics and simple product or process writing.",
+        "Build samples by explaining a tool, app, or workflow clearly."
+      ]
+    },
+    "ui_ux_design": {
+      "title": "UI/UX Design",
+      "summary": "Good for people who like visuals, user experience, structure, and making products easier and nicer to use.",
+      "why": "You appear drawn to aesthetics and usefulness together, which is exactly the sweet spot for design that actually matters.",
+      "watchOut": "If you only want to make pretty screens without solving user problems, you will plateau quickly.",
+      "startSteps": [
+        "Learn layout, color, typography, and basic user experience thinking.",
+        "Study Figma and redesign simple digital products for practice.",
+        "Build case studies that explain your thinking, not just your screens."
+      ]
+    },
+    "writing_communication": {
+      "title": "Writing / Communication",
+      "summary": "Good for people who naturally express ideas through words, stories, clarity, or persuasive communication.",
+      "why": "Your answers show repeated signs of expression, message craft, and comfort with language-based work.",
+      "watchOut": "Writing is powerful, but weak writing combined with zero discipline is just diary energy.",
+      "startSteps": [
+        "Write regularly and learn to edit your own work without mercy.",
+        "Study storytelling, copywriting, clear explanation, or long-form writing.",
+        "Create a small portfolio of articles, posts, scripts, or essays."
+      ]
+    }
+  }
+}
